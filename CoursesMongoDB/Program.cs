@@ -42,7 +42,7 @@ namespace CoursesMongoDB
             //    return Results.Ok(testdb);
 
             //});
-            //Post
+            //Post - add
             app.MapPost("/course", async (Courses course) =>
             {
                 var record = await db.AddCourse("Courses", course);

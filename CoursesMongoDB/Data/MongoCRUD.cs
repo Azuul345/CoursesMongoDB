@@ -11,9 +11,9 @@ namespace CoursesMongoDB.Data
 
 
         public MongoCRUD(string database)
-        {
+        {   // my conection string mongodb+srv://robinadmin:admin123456@robincluster.vsq9khl.mongodb.net/?appName=RobinCluster
             //if database does not exist, it gets created
-            var client = new MongoClient();
+            var client = new MongoClient("mongodb+srv://robinadmin:admin123456@robinscluster.oexvm8i.mongodb.net/?appName=RobinsCluster");
             db = client.GetDatabase(database);
         }
 
@@ -28,7 +28,7 @@ namespace CoursesMongoDB.Data
             return course;
         }
 
-        //GetAll
+        //GetAll - READ
         public async Task<List<Courses>> GetAllCourse(string collectionToUse)
         {
             var collection = db.GetCollection<Courses>(collectionToUse);
