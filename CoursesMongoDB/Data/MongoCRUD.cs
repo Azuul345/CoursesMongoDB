@@ -19,13 +19,13 @@ namespace CoursesMongoDB.Data
 
 
         //create - add
-        public async Task<List<Courses>> AddCourse(string table, Courses course)
+        public async Task<Courses> AddCourse(string table, Courses course)
         {
             //add to collection
             var collection = db.GetCollection<Courses>(table);
             await collection.InsertOneAsync(course);
-            return collection.AsQueryable().ToList();
-            //return course
+            //return collection.AsQueryable().ToList();
+            return course;
         }
 
         //GetAll

@@ -45,7 +45,7 @@ namespace CoursesMongoDB
             //Post
             app.MapPost("/course", async (Courses course) =>
             {
-                var record = await db.AddCourse("Course", course);
+                var record = await db.AddCourse("Courses", course);
                 return Results.Ok(record);
             });
             //GETall
@@ -70,7 +70,7 @@ namespace CoursesMongoDB
             //Update
             app.MapPut("/course/{id}", async (string id, Courses updatedCourse) =>
             {
-                var existingCourse = await db.GetCourse("Course", id);
+                var existingCourse = await db.GetCourse("Courses", id);
                 if (existingCourse == null)
                 {
                     return Results.NotFound();
